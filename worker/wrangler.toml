@@ -1,0 +1,36 @@
+name = "ai-christmas-tree-share"
+main = "src/index.js"
+compatibility_date = "2026-12-20"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+# ==========================================================
+# Cloudflare KV 命名空间配置（免绑卡、原生 30 天 expirationTtl 自动过期销毁）
+# 首次部署时：
+#   方式 1：直接运行 npx wrangler deploy（Wrangler v4 会自动为你创建并绑定 KV 命名空间）
+#   方式 2：手动运行 npm run setup:kv，再把返回的 id 填入下方 id = "..."
+# ==========================================================
+[[kv_namespaces]]
+binding = "SHARES"
+# 若 Fork 本仓库自建，请删除或替换为你自己账号的 KV Namespace ID
+id = "6870a63dd3d14f4b95fdeea7c912f637"
+
+[vars]
+TTL_DAYS = "30"
+MAX_BYTES = "2621440"
+# 建议上线后可改为你的正式前端域名（多个域名用英文逗号分隔），例如：
+# ALLOWED_ORIGINS = "https://ecoai-xing.github.io"
+ALLOWED_ORIGINS = "*"
+
+# ==========================================================
+# 【可选】一体化托管模式（把网页 + API 托管到同一个 Workers 域名）
+# 如需把根目录的 index.html 与 bgm.mp3 一并托管到 Cloudflare，取消下方注释：
+#
+# [assets]
+# directory = "../"
+# binding = "ASSETS"
+# ==========================================================

@@ -1,0 +1,16 @@
+{
+  "name": "ai-christmas-tree-share-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-knowledge E2EE encrypted short-link backend for AI Christmas Tree (Cloudflare Workers + KV, 30-day native TTL)",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
+    "setup:kv": "npx wrangler kv namespace create SHARES",
+    "dev:local": "node local-dev-server.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
